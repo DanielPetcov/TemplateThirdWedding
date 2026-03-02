@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 
 import z from "zod";
 
-import { FormContact } from "@/app/schemas/formSchema";
+import { FormContact } from "@/schemas/formSchema";
 
 export async function POST(req: Request) {
   const body: z.infer<typeof FormContact> = await req.json();
