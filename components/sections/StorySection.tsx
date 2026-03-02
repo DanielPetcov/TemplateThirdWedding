@@ -1,4 +1,8 @@
+"use client";
+
+import useFadeIn from "@/hooks/useFadeIn";
 import TextWithGradient from "../TextWithGradient";
+import { cn } from "@/lib/utils";
 
 export default function StorySection({
   title,
@@ -11,16 +15,26 @@ export default function StorySection({
   paragraph2: string;
   className?: string;
 }) {
+  const { ref, isVisible } = useFadeIn({ threshold: 0.5 });
+
   return (
-    <div className={className}>
+    <div
+      ref={ref}
+      className={cn(
+        "transition-opacity duration-1000 ease-in-out",
+        isVisible ? "opacity-100" : "opacity-0",
+        className,
+      )}
+    >
       <h2 className="mb-5">
         <TextWithGradient className="text-4xl">{title}</TextWithGradient>
       </h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <TextWithGradient className="text-justify">
           {paragraph1}
-        </TextWithGradient>
-        <TextWithGradient className="text-justify">
+          <br />
+          <br />
+
           {paragraph2}
         </TextWithGradient>
       </div>

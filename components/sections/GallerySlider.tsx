@@ -1,3 +1,6 @@
+"use client";
+
+import useFadeIn from "@/hooks/useFadeIn";
 import TextWithGradient from "../TextWithGradient";
 import {
   Carousel,
@@ -6,6 +9,7 @@ import {
   CarouselPrevious,
   CarouselNext,
 } from "@/components/ui/carousel";
+import { cn } from "@/lib/utils";
 
 export default function GallerySlider({
   title,
@@ -16,8 +20,17 @@ export default function GallerySlider({
   images: string[];
   className?: string;
 }) {
+  const { ref, isVisible } = useFadeIn({ threshold: 0.8 });
+
   return (
-    <div className={className}>
+    <div
+      ref={ref}
+      className={cn(
+        "transition-opacity duration-1000 ease-in-out",
+        isVisible ? "opacity-100" : "opacity-0",
+        className,
+      )}
+    >
       <h2 className="mb-5">
         <TextWithGradient className="text-4xl">{title}</TextWithGradient>
       </h2>

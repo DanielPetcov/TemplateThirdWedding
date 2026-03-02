@@ -2,11 +2,20 @@
 
 import { useState } from "react";
 import { Play } from "lucide-react";
+import useFadeIn from "@/hooks/useFadeIn";
+import { cn } from "@/lib/utils";
 
 export default function VideoPlayer({ videoId }: { videoId: string }) {
   const [play, setPlay] = useState(false);
+  const { ref, isVisible } = useFadeIn({ threshold: 0.5 });
   return (
-    <div className="relative w-full aspect-video cursor-pointer">
+    <div
+      ref={ref}
+      className={cn(
+        "relative w-full aspect-video cursor-pointer transition-opacity duration-1000 ease-in-out",
+        isVisible ? "opacity-100" : "opacity-0",
+      )}
+    >
       {play ? (
         <iframe
           className="absolute inset-0 w-full h-full"
