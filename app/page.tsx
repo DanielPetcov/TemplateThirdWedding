@@ -1,65 +1,73 @@
-import Image from "next/image";
+import DoorImage from "@/components/DoorImage";
+import Footer from "@/components/footer";
+import GallerySlider from "@/components/sections/GallerySlider";
+import MainSection from "@/components/sections/MainSection";
+import MiddleSection from "@/components/sections/MiddleSection";
+import StorySection from "@/components/sections/StorySection";
+import VideoPlayer from "@/components/sections/VideoPlayer";
+import TextWithGradient from "@/components/TextWithGradient";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="py-10">
+      <div className="flex flex-col justify-center items-center mb-10">
+        <TextWithGradient className="text-3xl">B & H</TextWithGradient>
+        <TextWithGradient>Wedding</TextWithGradient>
+      </div>
+      <div className="grid lg:grid-cols-3 mb-10">
+        <div className="order-2 lg:order-1 flex flex-col items-center justify-center grow text-xl text-center pr-4">
+          <TextWithGradient>1 April 2022</TextWithGradient>
+          <TextWithGradient>
+            Celebrating our most important day
+          </TextWithGradient>
+        </div>
+        <DoorImage
+          img="/couple-gate.png"
+          className="order-1 lg:order-2 mb-10 lg:mb-0 w-40 lg:w-auto mx-auto"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+        <div className="lg:order-3 hidden lg:flex flex-col items-center justify-center grow text-4xl pl-4">
+          <TextWithGradient>Ben</TextWithGradient>
+          <TextWithGradient>&</TextWithGradient>
+          <TextWithGradient>Hannah</TextWithGradient>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </div>
+      <StorySection
+        className="container mx-auto px-4 lg:px-20 mb-10"
+        title="Story"
+        paragraph1="Urna turpis nibh nulla ornare ut. Tristique et, et in enim ultrices
+          convallis. Risus mi, tellus dapibus morbi neque id et purus. Mi
+          tincidunt commodo mattis tortor, est. Eu tempus eget risus sed orci
+          venenatis, nibh. Viverra pellentesque turpis donec ac augue viverra
+          sollicitudin natoque vulputate. Elementum faucibus commodo sed
+          placerat sollicitudin pellentesque cras ultricies suscipit. Sit vitae
+          volutpat, odio pellentesque pharetra. Blandit neque fringilla mi arcu
+          arcu in. Nunc quisque lobortis pharetra maecenas commodo malesuada sit
+          tortor nunc."
+        paragraph2="Tortor, pharetra, maecenas nec bibendum lorem egestas. Velit nisl a
+          viverra diam, id blandit nisl, tempor. Iaculis et ipsum, dui
+          venenatis. Mi ultricies gravida sit semper lobortis id laoreet. Lacus,
+          scelerisque libero phasellus non egestas condimentum et nunc. Commodo
+          diam sodales donec cras sed vel. Senectus in venenatis nisl lectus
+          congue ultricies non."
+      />
+      <div className="container mx-auto px-4 lg:px-20 mb-10 lg:mb-30">
+        <VideoPlayer videoId="rm0DDfgBZE8" />
+      </div>
+      <MiddleSection className="max-w-100 mx-auto text-center text-3xl mb-20 px-4 lg:px-none" />
+      <MainSection className="container mx-auto px-4 lg:px-10 mb-10" />
+      <GallerySlider
+        className="container max-w-full lg:max-w-350 mx-auto px-4 lg:px-10 mb-10"
+        title="Media"
+        images={[
+          "couple-church.png",
+          "table.png",
+          "together.png",
+          "couple-gate.png",
+          "couple-wheet.png",
+        ]}
+      />
+
+      <Footer />
     </div>
   );
 }
